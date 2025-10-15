@@ -1,0 +1,134 @@
+/* จัดหน้ากลางทั้งแนวตั้งและแนวนอน */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  margin: 10;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* p ที่เป็นค่าแสดงข้อมูล ให้เหมือน input */
+.form-value {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background-color: #fff;
+  min-height: 38px;
+  font-size: 14px;
+  box-sizing: border-box; /* รวม padding กับ border */
+  margin-top: 0; /* ลบ margin-top ของ p ปกติ */
+  display: flex; /* เปลี่ยนจาก block เป็น flex */
+  align-items: center; /* จัดข้อความกลางแนวตั้ง */
+}
+
+/* p ปกติ ไม่ใช่ form-value */
+p:not(.form-value) {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+/* ชิดซ้ายเฉพาะ header */
+.form-container .form-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* ชิดซ้าย */
+  margin-bottom: 1rem;
+}
+
+.form-container .form-header main {
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.form-container .form-header .trial-text {
+  color: green;
+  font-weight: bold;
+}
+
+/* กล่องฟอร์ม */
+.form-container {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  width: 50%;
+}
+
+/* หัวข้อสมัครสมาชิก */
+.form-container main {
+  color: #007bff;
+  font-weight: bold;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* ข้อความทดลองใช้งานฟรี */
+.form-container .trial-text {
+  color: green;
+  display: block;
+  text-align: center;
+  font-weight: bold;
+}
+
+hr {
+  border: 0.5px solid #ccc;
+  margin: 1rem 0;
+}
+
+/* กลุ่ม label + input/p */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+label span.required {
+  color: red;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+  padding: 0.5rem;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+select {
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* จัด form-group ให้อยู่แถวเดียว */
+.form-row {
+  display: flex;
+  gap: 1rem; /* ระยะห่างระหว่างแต่ละกลุ่ม */
+}
+
+.form-row .form-group {
+  flex: 1; /* ให้แต่ละ input/p ขยายเท่า ๆ กัน */
+  display: flex;
+  flex-direction: column;
+}
